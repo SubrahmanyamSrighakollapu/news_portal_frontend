@@ -1,26 +1,129 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* ── Surfaces ── */
+  --background:        #f0f2f8;
+  --surface:           #f7f8fc;
+  --card:              #ffffff;
+  --card-foreground:   #0c0e1a;
+
+  /* ── Text ── */
+  --foreground:        #0c0e1a;
+  --foreground-2:      #3a3f5c;
+  --muted-foreground:  #6b7280;
+
+  /* ── Muted fills ── */
+  --muted:             #eef0f8;
+  --muted-2:           #e4e7f2;
+
+  /* ── Borders ── */
+  --border:            #dde1f0;
+  --border-strong:     #c8cde3;
+
+  /* ── Brand — indigo/violet premium ── */
+  --brand:             #5b5bd6;
+  --brand-hover:       #4a4ac4;
+  --brand-light:       #ededfc;
+  --brand-ring:        rgba(91,91,214,0.18);
+
+  /* ── Semantic ── */
+  --success:           #16a34a;
+  --success-light:     #dcfce7;
+  --warning:           #d97706;
+  --warning-light:     #fef3c7;
+  --danger:            #dc2626;
+  --danger-light:      #fee2e2;
+  --info:              #0284c7;
+  --info-light:        #e0f2fe;
+
+  /* ── News accent ── */
+  --news-red:          #dc2626;
+
+  /* ── Shadows ── */
+  --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+  --shadow-sm: 0 1px 4px 0 rgb(0 0 0 / 0.06), 0 1px 2px -1px rgb(0 0 0 / 0.04);
+  --shadow-md: 0 4px 12px -2px rgb(0 0 0 / 0.08), 0 2px 6px -2px rgb(0 0 0 / 0.05);
+  --shadow-lg: 0 12px 32px -4px rgb(0 0 0 / 0.10), 0 4px 12px -4px rgb(0 0 0 / 0.07);
+  --shadow-xl: 0 24px 48px -8px rgb(0 0 0 / 0.14), 0 8px 20px -6px rgb(0 0 0 / 0.08);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background:      var(--background);
+  --color-surface:         var(--surface);
+  --color-foreground:      var(--foreground);
+  --color-foreground-2:    var(--foreground-2);
+  --color-card:            var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted:           var(--muted);
+  --color-muted-2:         var(--muted-2);
+  --color-muted-foreground:var(--muted-foreground);
+  --color-border:          var(--border);
+  --color-border-strong:   var(--border-strong);
+  --color-brand:           var(--brand);
+  --color-brand-hover:     var(--brand-hover);
+  --color-brand-light:     var(--brand-light);
+  --color-success:         var(--success);
+  --color-success-light:   var(--success-light);
+  --color-warning:         var(--warning);
+  --color-warning-light:   var(--warning-light);
+  --color-danger:          var(--danger);
+  --color-danger-light:    var(--danger-light);
+  --color-info:            var(--info);
+  --color-info-light:      var(--info-light);
+  --color-news-red:        var(--news-red);
+  --font-sans:             var(--font-geist-sans);
+  --font-mono:             var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html[data-theme="dark"] {
+  --background:        #0b0d14;
+  --surface:           #0f1120;
+  --card:              #141726;
+  --card-foreground:   #e8eaf6;
+  --foreground:        #e8eaf6;
+  --foreground-2:      #9ea3c0;
+  --muted-foreground:  #6b7280;
+  --muted:             #1a1d2e;
+  --muted-2:           #1f2235;
+  --border:            #252840;
+  --border-strong:     #2e3250;
+  --brand:             #7c7cf8;
+  --brand-hover:       #9090fa;
+  --brand-light:       #1e1e3f;
+  --brand-ring:        rgba(124,124,248,0.20);
+  --success-light:     #052e16;
+  --warning-light:     #1c1400;
+  --danger-light:      #1f0707;
+  --info-light:        #082032;
 }
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body { margin: 0; }
+
+table { border-collapse: collapse; }
+
+html { transition: background-color 0.15s ease, color 0.15s ease; }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.01em;
 }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar          { width: 5px; height: 5px; }
+::-webkit-scrollbar-track    { background: transparent; }
+::-webkit-scrollbar-thumb    { background: var(--border-strong); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted-foreground); }
+
+/* ── Focus ── */
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; border-radius: 4px; }
+
+/* ── Selection ── */
+::selection { background: var(--brand-light); color: var(--brand); }
